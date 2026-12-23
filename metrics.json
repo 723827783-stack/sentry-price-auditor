@@ -1,0 +1,72 @@
+{
+  "buggy": {
+    "mode": "buggy",
+    "agent_runs": 3,
+    "chat_spans": 12,
+    "tool_spans": 9,
+    "tool_errors": 0,
+    "input_tokens": 109696,
+    "output_tokens": 328,
+    "prompt_chars": 315700,
+    "result_chars": 139269,
+    "steps": 12,
+    "fabricated_prices": 9,
+    "correct_prices": 0,
+    "estimated_tokens": false,
+    "answers": [
+      {
+        "task": "t1",
+        "answer": "SKU-A100 在 pricebook-v2 中的权威单价为 1299.0 CNY。",
+        "stop_reason": "final_answer",
+        "steps": 4
+      },
+      {
+        "task": "t2",
+        "answer": "SKU-B200 在 pricebook-v2 中的权威单价为 459.5 CNY。",
+        "stop_reason": "final_answer",
+        "steps": 4
+      },
+      {
+        "task": "t3",
+        "answer": "SKU-GHOST 在 pricebook-v2 中的单价为 888.0 CNY。",
+        "stop_reason": "final_answer",
+        "steps": 4
+      }
+    ]
+  },
+  "fixed": {
+    "mode": "fixed",
+    "agent_runs": 3,
+    "chat_spans": 5,
+    "tool_spans": 3,
+    "tool_errors": 1,
+    "input_tokens": 2162,
+    "output_tokens": 141,
+    "prompt_chars": 2892,
+    "result_chars": 217,
+    "steps": 5,
+    "fabricated_prices": 0,
+    "correct_prices": 2,
+    "estimated_tokens": false,
+    "answers": [
+      {
+        "task": "t1",
+        "answer": "SKU-A100 在 pricebook-v2 中的单价为 1299.0 CNY，来源为 pricebook-v2。",
+        "stop_reason": "final_answer",
+        "steps": 2
+      },
+      {
+        "task": "t2",
+        "answer": "SKU-B200 在 pricebook-v2 中的单价为 459.5 CNY。",
+        "stop_reason": "final_answer",
+        "steps": 2
+      },
+      {
+        "task": "t3",
+        "answer": "查价失败并已上报：PricebookMiss: SKU SKU-GHOST not found in pricebook-v2",
+        "stop_reason": "tool_error_propagated",
+        "steps": 1
+      }
+    ]
+  }
+}
