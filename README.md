@@ -1,5 +1,7 @@
 # Price Auditor — Sentry Agent Tracing Challenge demo
 
+**DEV 投稿：** https://dev.to/kongqing-dsh/silent-failures-tracing-a-price-auditor-agent-with-sentry-2m73 · **Demo 页：** https://723827783-stack.github.io/sentry-price-auditor/ — 文章数字来自真实 qwen3.8-max 运行（metrics.json）。
+
 一个只有一个工具 `get_price` 的小型 function-calling agent，用 **DashScope OpenAI 兼容接口 + `qwen3.8-max`** 跑三次报价审计任务；用 **sentry-sdk 3.x 手动 Agent Tracing**（`start_span` + `gen_ai.*` 约定）把 buggy / fixed 两条链路完整打出来做对比。
 
 先跑 buggy，再跑 fixed，最后在 Sentry 里对照截图。三个 bug 是真实代码缺陷（不是日志里写死的假数据）：
@@ -66,7 +68,9 @@ SENTRY_DSN=... DASHSCOPE_API_KEY=... .venv/bin/python agent.py compare
 
 `compare` 输出两个 conversation id（形如 `conv_priceauditor_buggy_065dc289`、`conv_priceauditor_fixed_065dc289`），拿它们去 Sentry 里搜最快。
 
-### 本地实测结果（离线 planner，token 为 chars/4 估算）
+⚠️ 下表是离线 --mock planner 的结果（chars/4 估算），不是 DEV 文章里的数字。DEV 投稿的真实数字来自真实 qwen3.8-max run 的 metrics.json（estimated_tokens: false）。
+
+### 本地离线 mock 结果（不是 DEV 文章中的数字；offline planner，token 为 chars/4 估算）
 
 | metric | buggy | fixed | delta |
 |---|---:|---:|---:|
