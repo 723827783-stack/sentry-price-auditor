@@ -4,12 +4,13 @@
 <style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:1000px;margin:40px auto;padding:0 20px;line-height:1.5;background:#0f0f18;color:#e8e8f0}h1,h2{color:#fff}a{color:#8ab4ff}table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #444;padding:6px 10px;text-align:right}th:first-child,td:first-child{text-align:left}img{max-width:100%;border:1px solid #333;border-radius:8px;margin:10px 0}code{background:#222;padding:2px 5px;border-radius:4px}pre{background:#191926;padding:12px;overflow:auto;border-radius:8px}.win{color:#5ede8c}.lose{color:#ff7b72}</style></head><body>
 <h1>Price Auditor — Sentry Agent Tracing demo</h1>
 <p>A one-tool Python function-calling agent on <code>qwen3.8-max</code> (DashScope OpenAI-compatible API, plain Python 3.13 harness, sentry-sdk 3.1.0). It runs three price-audit tasks in two modes: <code>buggy</code> (silent failures) and <code>fixed</code>, then compares what Sentry saw.</p>
-<p><a href="https://github.com/723827783-stack/sentry-price-auditor">Source on GitHub</a> · <a href="https://github.com/723827783-stack/sentry-price-auditor/blob/main/README.md">README</a> · <a href="https://github.com/723827783-stack/sentry-price-auditor/blob/main/metrics.json">metrics.json</a></p>
+<p><a href="https://github.com/723827783-stack/sentry-price-auditor">Source on GitHub</a> · <a href="https://dev.to/kongqing-dsh/silent-failures-tracing-a-price-auditor-agent-with-sentry-2m73">Challenge submission article</a> · <a href="https://github.com/723827783-stack/sentry-price-auditor/blob/main/metrics.json">metrics.json</a></p>
 <h2>Run it yourself</h2>
 <pre>python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt
 export SENTRY_DSN="https://&lt;key&gt;@o...ingest.us.sentry.io/..."
 export DASHSCOPE_API_KEY="sk-..."
 .venv/bin/python agent.py compare --save-json metrics.json</pre>
+<p><strong>No API key?</strong> <code>python agent.py compare --mock</code> runs an offline deterministic planner with an in-memory Sentry transport (no network, no billing; its numbers differ from the real run shown here).</p>
 <h2>Before / after (3 tasks, same model)</h2>
 <table><tr><th>metric</th><th>buggy</th><th>fixed</th></tr>
 <tr><td>agent runs (gen_ai.invoke_agent)</td><td>3</td><td>3</td></tr><tr><td>model calls (gen_ai.chat)</td><td>12</td><td>5</td></tr><tr><td>tool calls (gen_ai.execute_tool)</td><td>9</td><td>3</td></tr><tr><td>tool spans status=error</td><td>0</td><td>1</td></tr><tr><td>input tokens</td><td>109,696</td><td>2,162</td></tr><tr><td>output tokens</td><td>328</td><td>141</td></tr><tr><td>prompt chars</td><td>315,700</td><td>2,892</td></tr><tr><td>tool result chars</td><td>139,269</td><td>217</td></tr><tr><td>loop steps</td><td>12</td><td>5</td></tr><tr><td>fabricated prices returned</td><td>9</td><td>0</td></tr><tr><td>authoritative prices returned</td><td>0</td><td>2</td></tr></table>
